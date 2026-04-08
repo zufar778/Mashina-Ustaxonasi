@@ -1,0 +1,79 @@
+=== Table: types_of_services ===
+CREATE TABLE types_of_services(
+                id INTEGER PRIMARY KEY,
+                service_name TEXT NOT NULL,
+                image TEXT NOT NULL,
+                price REAL NOT NULL,
+                description TEXT NOT NULL
+            )
+
+(1, 'PALIROVKA', 'https://cdn.dsmcdn.com/ty1829/prod/QC_PREP/20260220/20/ad0368d3-d21e-37e6-a199-97a2542b989a/1_org_zoom.jpg', 100.0, "Avtomobil polirovkasi (sayqallash) — bu bo'yoq ustidagi mayda tirnalishlar, quyoshdan oqargan joylar va dog'larni ketkazib, mashinaga zavoddan chiqqandek yaltiroq ko'rinish berish jarayonidir. U maxsus pasta va apparatlar yordamida ustki qatlamni yupqalashtirib silliqlaydi, so'ngra himoya qatlamlari (keramika, vaks) surtiladi.")
+(2, 'KERAMIKA', 'https://www.telemagazin.by/wp-content/uploads/2020/11/keramika-avto-telemagazin_02.jpg', 100.0, 'Avtomobil keramikasi (keramik qoplama) — bu avto bo‘yog‘ini himoya qiluvchi, tarkibida kremniy dioksidi () bo‘lgan suyuq polimer moddadir. U kuzovga surilganda qattiq shisha qatlamini hosil qilib, mashinani quyosh nuri (UV), chizilishlar, suv va kirlardan himoya qiladi, shuningdek, yuqori yaltiroqlik beradi. ')
+(3, 'KRASKA SEPISH', 'https://frankfurt.apollo.olxcdn.com/v1/files/70cf9imb7wum2-UZ/image;s=1024x605', 150.0, "Avtomobilga kraska sepish uchun asosan kompressor va kraskapult (pnevmatik purkagich) ishlatiladi. Jarayon tozalash, shpatlyovka, gruntlash, bo'yash va laklash bosqichlarini o'z ichiga oladi. Sifatli natija uchun maxsus kamera, to'g'ri bosim va sifatli materiallar talab etiladi, bu esa mashinani yangi ko'rinishga keltiradi. ")
+(4, 'SHINA TAMIRLASH', 'https://srcyrl.ml-vehicle.com/uploads/38258/info/n202409022150151c6ce.jpg', 10.0, "Avtomobil shinalarini ta'mirlash (tishlash) va qoraytirish (qora rang berish/tiklash) — bu xavfsizlik va estetik ko'rinish uchun muhim jarayonlar. Ta'mirlashda issiqlik (vulkanizatsiya) yoki sovuq yamoq usullari qo'llaniladi, shundan so'ng muvozanatlash (balansirovka) shart. Qoraytirish uchun maxsus shina qoraytirgich (чернитель) kimyoviy vositalari qo'llanilib, shinalarga yangi ko'rinish va himoya beradi. ")
+
+==================================================
+
+=== Table: car_repairman ===
+CREATE TABLE car_repairman(
+                id INTEGER PRIMARY KEY,
+                name TEXT NOT NULL,
+                image TEXT NOT NULL,
+                phone_number TEXT NOT NULL,
+                username TEXT NOT NULL,
+                description TEXT NOT NULL
+            )
+
+(1, 'Abdullayev Mashxurbek', 'AgACAgIAAxkBAAICbGnM-33XPIyE7xy9SJ6rf1iZEYRbAALjFGsbl1poSr25AeMt5WHnAQADAgADeQADOgQ', '+998884530055', '@A_Mashxur', "Abdullayev Mashxurbek 1999-yilda Urganch tumani Qoramon qishlog'ida tu'gilgan, usta shu sohada 10 yillik tajribaga ega. Shu kungacha 250 dan ortiq mashinalarni o'z vaqtida muvoffaqiyatli tuzatib bitirgan.")
+
+==================================================
+
+=== Table: users ===
+CREATE TABLE users (
+                id INTEGER PRIMARY KEY,
+                user_id INTEGER UNIQUE NOT NULL,
+                name TEXT,
+                username TEXT
+            , discount REAL DEFAULT 0.0, referral_code TEXT)
+
+(1, 1740889690, 'Zufarbek', 'Zarifboyev778', 0.5, 'YV4AY2VH')
+(2, 7309468355, 'Асадбек', 'Zarifboyev_7l2', 0.0, '30RG8O2F')
+(3, 8570438353, 'Andrew', 'username_yoq', 0.0, 'WW7IZDB9')
+
+==================================================
+
+=== Table: car_repairing ===
+CREATE TABLE car_repairing(
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                image TEXT NOT NULL,
+                description TEXT NOT NULL
+            )
+
+(1, 'Jentra', 'https://i.ytimg.com/vi/dNL9TYSW7HQ/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAX7Pa85Q5bFEPzYICpfdLRLpnWkg', "Cobalt avtomobilini polirovka qilish (sayqallash) jarayoni 3 ta asosiy bosqichdan iborat bo'lib, bo'yoq yuzasidagi tirnalishlarni yo'qotish va yaltiroqlikni qaytarishga qaratilgan. Jarayon odatda 1) yuvish va tozalash (glina), 2) abraziv polirovka (tirnalishlarni yo'qotish), 3) pardozlash (yaltiratish va himoya) bosqichlarini o'z ichiga oladi, yakunda esa ko'pincha keramika qoplamasi surtiladi.")
+(2, 'Nexia', 'https://frankfurt.apollo.olxcdn.com/v1/files/9jz41620zaoh2-UZ/image;s=1080x1440', "Tracker avtomobilini polirovka qilish (sayqallash) jarayoni uning bo'yog'ini yorqinligini tiklash, mayda tirnalishlar va qora izlarni ketkazishni o'z ichiga oladi. Bu odatda 3 bosqichli polirovka va himoya qatlami (keramika) surishni o'z ichiga olgan professional jarayon bo'lib, avtomobil ko'rinishini yangilaydi.")
+(3, 'BMW', 'https://crystal-auto.ru/wp-content/uploads/2019/11/blok-2-keramika-kuzova.jpg', "AI OverviewBMW avtomobillarini polirovka qilish, keramika qoplamasi va bo'yash (kraska sepish) xizmatlari avtomobil ko'rinishini yangilash, porlashini oshirish va tashqi ta'sirlardan (tirnalish, ultrabinafsha nurlar) himoya qilish uchun qo'llaniladi. Polirovka avval yuzani tekislaydi, keramika uzoq muddatli himoya beradi, kraska esa yangi rang yoki nuqsonlarni bartaraf etish uchun ishlatiladi.")
+(4, 'Mercedes-Benz CLS', 'https://a.d-cd.net/6IdqpNdd1zo0_kkYyUpizWpzhjQ-960.jpg', "+1Mercedes-Benz avtomobillari uchun polirovka va keramika xizmatlari kuzovni jilolash, mayda chizishlarni yo'qotish va uzoq muddatli himoya (namlik, UV nurlar, kirlar)ni ta'minlash uchun qo'llaniladi. 3 bosqichli professional polirovka rang chuqurligini qaytaradi, keramika esa oynadek porlash va gidrofob xususiyat beradi. ")
+
+==================================================
+
+=== Table: sqlite_sequence ===
+CREATE TABLE sqlite_sequence(name,seq)
+
+('car_repairing', 4)
+('referrals', 1)
+
+==================================================
+
+=== Table: referrals ===
+CREATE TABLE referrals (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        referrer_id INTEGER NOT NULL,
+        referred_id INTEGER UNIQUE NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+
+(1, 1740889690, 8570438353, '2026-04-07 11:47:26')
+
+==================================================
+
